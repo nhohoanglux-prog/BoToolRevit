@@ -1,6 +1,7 @@
 # Bộ Tool Revit
 
 ## 2027-01-02
+- v1.1.3: thêm logo cho nút Bộ Tool trên thanh Revit.
 - v1.1.2: sửa lỗi xong là dùng được ngay, không phải mở lại Revit; bảng lỗi thì có nút tải bản sửa.
 - v1.1.1: sửa lỗi UnicodeDecodeError khi mở bảng trên Revit (đọc cả file rồi mới giải mã).
 - CaiDat.bat (02.01.2027): bấm đúp để cài pyRevit chính thức (kiểm chữ ký) và nối bộ tool. CHƯA chạy thử trên Windows.
