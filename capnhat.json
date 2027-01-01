@@ -1,10 +1,12 @@
 {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "date": "2027-01-02",
-  "notes": "Bản đầu: bảng tool kiểu tạp chí, 6 tool mới, cầu nối Claude, lệnh đã lưu.",
+  "notes": "giao diện giống trang tải trên web: chữ Playfair, logo Revit, đen trắng.",
   "files": [
     "BoTool.tab/BoTool.panel/BangTool.pushbutton/bang.xaml",
     "BoTool.tab/BoTool.panel/BangTool.pushbutton/script.py",
+    "lib/PlayfairDisplay.ttf",
+    "lib/anh/_logo.png",
     "lib/anh/canh_bao.png",
     "lib/anh/cau_noi.png",
     "lib/anh/danh_so.png",

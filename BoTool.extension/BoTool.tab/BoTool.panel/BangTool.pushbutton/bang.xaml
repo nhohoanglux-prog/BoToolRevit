@@ -19,11 +19,11 @@
   </Window.Resources>
   <DockPanel Margin="22,18,22,14">
     <DockPanel DockPanel.Dock="Top">
-      <Button x:Name="update" DockPanel.Dock="Right" Style="{StaticResource flat}" Content="Cập nhật" Foreground="#A4502F" Click="on_update"/>
-      <TextBlock><Run Text="Bộ Tool Revit" FontSize="19" FontWeight="SemiBold"/><Run x:Name="version" Foreground="#999999" FontSize="12"/></TextBlock>
+      <Button x:Name="update" DockPanel.Dock="Right" Style="{StaticResource flat}" Content="Cập nhật" Foreground="#111111" Click="on_update"/>
+      <StackPanel Orientation="Horizontal"><Border x:Name="logo" Width="28" Height="28" Margin="0,0,10,0" VerticalAlignment="Center"/><TextBlock x:Name="title" VerticalAlignment="Center"><Run Text="Revit" FontSize="34"/><Run x:Name="version" FontFamily="Segoe UI" Foreground="#999999" FontSize="12"/></TextBlock></StackPanel>
     </DockPanel>
     <Grid DockPanel.Dock="Top" Margin="0,14,0,14">
-      <TextBox x:Name="search" Padding="10,8" BorderBrush="#DDDDDD" FontSize="14" TextChanged="on_search"/>
+      <TextBox x:Name="search" Padding="10,8" BorderBrush="#111111" BorderThickness="0,0,0,1" FontSize="14" TextChanged="on_search"/>
       <TextBlock x:Name="hint" Text="gõ để tìm" Foreground="#999999" Margin="14,0" VerticalAlignment="Center" IsHitTestVisible="False"/>
     </Grid>
     <ScrollViewer VerticalScrollBarVisibility="Auto">

@@ -28,7 +28,7 @@ def text(s, size=13, color='#141414', bold=False, serif=False):
     if bold:
         t.FontWeight = FontWeights.SemiBold
     if serif:
-        t.FontFamily = FontFamily(u'Cambria')
+        t.FontFamily = FontFamily(Uri(bang.LIB + os.sep), u'./#Playfair Display')
     return t
 
 
@@ -56,6 +56,11 @@ class Bang(forms.WPFWindow):
         forms.WPFWindow.__init__(self, 'bang.xaml')
         self.version.Text = u'  v%s · %s' % (bang.PANEL_VERSION, bang.PANEL_DATE)
         self.tools = bang.tools()
+        self.title.FontFamily = FontFamily(Uri(bang.LIB + os.sep), u'./#Playfair Display')
+        logo = picture(os.path.join(bang.LIB, 'anh', '_logo.png'))
+        if logo:
+            logo.Margin = Thickness(0)
+            self.logo.Child = logo
         self.draw()
         self.search.Focus()
 
@@ -64,13 +69,13 @@ class Bang(forms.WPFWindow):
         img = picture(os.path.join(bang.LIB, 'anh', tool['id'] + '.png'))
         if img:
             box.Children.Add(img)
-        box.Children.Add(text(tool['name'], 14, bold=True))
+        box.Children.Add(text(tool['name'], 17, serif=True))
         box.Children.Add(text(tool['desc'], 13, '#555555'))
         foot = DockPanel(Margin=Thickness(0, 6, 0, 0))
         ver = text(u'v%s · %s' % (tool['version'], tool['date']), 11, '#AAAAAA')
         DockPanel.SetDock(ver, Dock.Right)
         foot.Children.Add(ver)
-        run = Button(Content=u'Chạy', Style=self.FindResource('flat'), Foreground=brush('#A4502F'), FontSize=15,
+        run = Button(Content=u'Chạy', Style=self.FindResource('flat'), Foreground=brush('#111111'), FontSize=15,
                      HorizontalAlignment=HorizontalAlignment.Left, Tag=tool['id'])
         run.Click += self.on_run
         foot.Children.Add(run)
@@ -92,10 +97,10 @@ class Bang(forms.WPFWindow):
             sign = text(u'–' if opened else u'+', 20)
             DockPanel.SetDock(sign, Dock.Right)
             row.Children.Add(sign)
-            num = text(u'%02d' % number, 11, '#A4502F')
+            num = text(u'%02d' % number, 11, '#111111')
             num.Margin = Thickness(0, 11, 14, 0)
             row.Children.Add(num)
-            row.Children.Add(text(group, 22, serif=True))
+            row.Children.Add(text(group, 24, serif=True))
             head = Button(Content=row, Style=self.FindResource('flat'), Padding=Thickness(0, 8, 0, 8), Tag=group,
                           HorizontalContentAlignment=HorizontalAlignment.Stretch)
             head.Click += self.on_group
