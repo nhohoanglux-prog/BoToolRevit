@@ -1,7 +1,7 @@
 {
-  "version": "1.2.0",
+  "version": "1.2.1",
   "date": "2027-01-02",
-  "notes": "nút \"Nói\" (bản nháp 4): nói, gõ, dán ảnh, chụp view; Gemini bằng khóa riêng; xem rồi bấm Chạy, lỗi tự nhờ sửa, lưu thành lệnh. CHƯA chạy trên Revit thật.",
+  "notes": "sửa lỗi UnicodeEncodeError khi gửi chữ tiếng Việt (nút Nói và lệnh ngắn).",
   "files": [
     "BoTool.tab/BoTool.panel/BangTool.pushbutton/bang.xaml",
     "BoTool.tab/BoTool.panel/BangTool.pushbutton/icon.png",

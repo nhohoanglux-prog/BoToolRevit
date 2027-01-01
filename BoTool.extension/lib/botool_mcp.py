@@ -181,7 +181,7 @@ def handle(uiapp, cmd, req):
     code = req.get('code') or u''
     if cmd == 'viec':  # lệnh tắt gói thành mã để nút "Lệnh đã lưu" chạy lại được
         v = req.get('v') or u'ds'
-        code = u'import viec\nket_qua = viec.lines(globals(), %s)' % json.dumps(v)
+        code = u'import viec\nket_qua = viec.lines(globals(), %s)' % json.dumps(v, ensure_ascii=False)
     name = req.get('save_as')
     if name and not re.match(r'^[A-Za-z0-9_-]{1,60}\Z', name):
         return {'ok': False, 'text': u'Tên lệnh chỉ gồm chữ không dấu, số, _ và -.'}
