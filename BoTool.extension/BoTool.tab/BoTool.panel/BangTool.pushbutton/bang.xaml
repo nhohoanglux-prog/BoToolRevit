@@ -1,0 +1,33 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Bộ Tool Revit" Width="430" Height="720" Background="White"
+        FontFamily="Segoe UI" WindowStartupLocation="CenterScreen" ShowInTaskbar="False">
+  <Window.Resources>
+    <Style x:Key="flat" TargetType="Button">
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}">
+              <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"/>
+            </Border>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+  </Window.Resources>
+  <DockPanel Margin="22,18,22,14">
+    <DockPanel DockPanel.Dock="Top">
+      <Button x:Name="update" DockPanel.Dock="Right" Style="{StaticResource flat}" Content="Cập nhật" Foreground="#A4502F" Click="on_update"/>
+      <TextBlock><Run Text="Bộ Tool Revit" FontSize="19" FontWeight="SemiBold"/><Run x:Name="version" Foreground="#999999" FontSize="12"/></TextBlock>
+    </DockPanel>
+    <Grid DockPanel.Dock="Top" Margin="0,14,0,14">
+      <TextBox x:Name="search" Padding="10,8" BorderBrush="#DDDDDD" FontSize="14" TextChanged="on_search"/>
+      <TextBlock x:Name="hint" Text="gõ để tìm" Foreground="#999999" Margin="14,0" VerticalAlignment="Center" IsHitTestVisible="False"/>
+    </Grid>
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+      <StackPanel x:Name="list"/>
+    </ScrollViewer>
+  </DockPanel>
+</Window>

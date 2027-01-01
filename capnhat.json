@@ -1,0 +1,32 @@
+{
+  "version": "1.0.0",
+  "date": "2027-01-02",
+  "notes": "Bản đầu: bảng tool kiểu tạp chí, 6 tool mới, cầu nối Claude, lệnh đã lưu.",
+  "files": [
+    "BoTool.tab/BoTool.panel/BangTool.pushbutton/bang.xaml",
+    "BoTool.tab/BoTool.panel/BangTool.pushbutton/script.py",
+    "lib/anh/canh_bao.png",
+    "lib/anh/cau_noi.png",
+    "lib/anh/danh_so.png",
+    "lib/anh/dien_tich.png",
+    "lib/anh/hien_tat_ca.png",
+    "lib/anh/lenh_da_luu.png",
+    "lib/anh/tao_sheet.png",
+    "lib/anh/xuat_ho_so.png",
+    "lib/bang.py",
+    "lib/botool_mcp.py",
+    "lib/capnhat.py",
+    "lib/lenh_san/dang_chon.py",
+    "lib/lenh_san/tom_tat.py",
+    "lib/tools/canh_bao.py",
+    "lib/tools/cau_noi.py",
+    "lib/tools/danh_so.py",
+    "lib/tools/dien_tich.py",
+    "lib/tools/hien_tat_ca.py",
+    "lib/tools/lenh_da_luu.py",
+    "lib/tools/tao_sheet.py",
+    "lib/tools/xuat_ho_so.py",
+    "lib/viec.py",
+    "startup.py"
+  ]
+}
