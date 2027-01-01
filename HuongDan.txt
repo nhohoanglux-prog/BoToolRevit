@@ -1,10 +1,14 @@
-﻿BỘ TOOL REVIT (Revit 2021 trở lên) - cài một lần, 5 bước
+﻿BỘ TOOL REVIT (Revit 2021 trở lên) - cài một lần
 
-1. Cài pyRevit bản mới nhất (github.com/pyrevitlabs/pyRevit/releases/latest). Đóng Revit trước khi cài.
-2. Tải github.com/nhohoanglux-prog/BoToolRevit/archive/refs/heads/main.zip, giải nén, chép những gì bên trong BoToolRevit-main vào D:\BoToolRevit (có BoTool.extension).
+1. Giải nén file vừa tải. Đóng Revit.
+2. Bấm đúp CaiDat.bat. Windows hỏi thì bấm "More info" rồi "Run anyway".
+3. Máy chưa có pyRevit thì file tự tải bản chính thức, bạn bấm Next trong cửa sổ cài.
+4. Mở Revit, được hỏi thì chọn "Always Load". Tab BoTool > nút "Bộ Tool".
+Lần sau có bản mới thì bấm "Cập nhật" ở góc bảng.
+
+CÀI TAY (nếu file trên báo lỗi)
+1. Cài pyRevit bản mới nhất (github.com/pyrevitlabs/pyRevit/releases/latest).
+2. Chép BoTool.extension vào D:\BoToolRevit.
 3. Mở Revit, tab pyRevit > Settings > Custom Extension Directories > thêm D:\BoToolRevit > Save Settings and Reload.
-4. Tắt và mở lại Revit.
-5. Tab BoTool > nút "Bộ Tool". Lần sau có bản mới thì bấm "Cập nhật" ở góc bảng.
 
-Đã cài bản cầu nối Claude trước đây: gỡ đường dẫn thư mục cũ ở bước 3, chỉ giữ thư mục mới.
-Làm thử trên file nháp trước. Bản này CHƯA chạy trên Revit thật.
+Làm thử trên file nháp trước. File CaiDat.bat CHƯA chạy thử trên Windows.
