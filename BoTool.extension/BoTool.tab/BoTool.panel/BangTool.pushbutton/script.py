@@ -16,6 +16,9 @@ from System.Windows.Media.Imaging import BitmapImage, BitmapCacheOption
 import bang
 import capnhat
 
+reload(bang)  # noqa: F821  file trên đĩa vừa sửa là có hiệu lực ngay, không phải mở lại Revit
+reload(capnhat)  # noqa: F821
+
 state = {'open': None, 'run': None}
 
 
@@ -142,7 +145,16 @@ class Bang(forms.WPFWindow):
             forms.alert(u'Không cập nhật được: %s' % err)
 
 
-Bang().ShowDialog()
+try:
+    Bang().ShowDialog()
+except Exception as err:  # bảng không mở được thì vẫn lấy được bản sửa
+    if forms.alert(u'Bảng gặp lỗi: %s\n\nTải bản sửa mới nhất?' % err, yes=True, no=True):
+        new = capnhat.check()
+        if new:
+            capnhat.apply(*new)
+            forms.alert(u'Đã sửa. Bấm nút Bộ Tool lần nữa.')
+        else:
+            forms.alert(u'Chưa có bản sửa. Gửi ảnh lỗi này cho Claude.')
 picked = state['run']
 if picked:
     tool = [t for t in bang.tools() if t['id'] == picked][0]
