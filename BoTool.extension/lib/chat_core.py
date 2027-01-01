@@ -48,7 +48,7 @@ def body(text, wav64, img64, before):
         parts.append({'inline_data': {'mime_type': 'image/jpeg', 'data': img64}})
     return json.dumps({'system_instruction': {'parts': [{'text': CHI_DAN}]},
                        'contents': [{'role': 'user', 'parts': parts}],
-                       'generationConfig': {'responseMimeType': 'application/json'}})
+                       'generationConfig': {'responseMimeType': 'application/json'}}, ensure_ascii=False)
 
 
 def reply(raw):
