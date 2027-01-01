@@ -1,7 +1,7 @@
 {
-  "version": "1.1.1",
+  "version": "1.1.2",
   "date": "2027-01-02",
-  "notes": "sửa lỗi UnicodeDecodeError khi mở bảng trên Revit (đọc cả file rồi mới giải mã).",
+  "notes": "sửa lỗi xong là dùng được ngay, không phải mở lại Revit; bảng lỗi thì có nút tải bản sửa.",
   "files": [
     "BoTool.tab/BoTool.panel/BangTool.pushbutton/bang.xaml",
     "BoTool.tab/BoTool.panel/BangTool.pushbutton/script.py",
