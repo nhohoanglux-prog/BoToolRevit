@@ -15,6 +15,7 @@ json.dump({'version': version, 'date': date, 'notes': m.group(1), 'files': files
 out = sys.argv[1] if len(sys.argv) > 1 else '/mnt/project-files/revit-bo-tool/BoToolRevit.zip'
 with zipfile.ZipFile(out, 'w', zipfile.ZIP_DEFLATED) as z:
     z.write(os.path.join(ROOT, 'HuongDan.txt'), 'HuongDan.txt')
+    z.write(os.path.join(ROOT, 'CaiDat.bat'), 'CaiDat.bat')
     for f in files:
         z.write(os.path.join(EXT, f), 'BoTool.extension/' + f)
 print(out, version, len(files), 'file')
