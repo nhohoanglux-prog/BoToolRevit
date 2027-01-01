@@ -19,6 +19,11 @@ def lenh(uiapp, request):
     return botool_mcp.handle(uiapp, 'lenh', request.data)
 
 
+@api.route('/viec', methods=['POST'])
+def viec(uiapp, request):
+    return botool_mcp.handle(uiapp, 'viec', request.data)
+
+
 old = envvars.get_pyrevit_env_var('BOTOOL_SERVER')
 if old:
     old.stop()
