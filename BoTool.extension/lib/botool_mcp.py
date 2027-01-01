@@ -25,8 +25,8 @@ def _mkdir(d):
 
 def read(p):
     try:
-        with io.open(p, 'r', encoding='utf-8') as f:
-            return f.read()
+        with io.open(p, 'rb') as f:  # đọc cả file rồi mới giải mã (IronPython)
+            return f.read().decode('utf-8-sig').replace(u'\r\n', u'\n')
     except (IOError, OSError):
         return u''
 

@@ -5,7 +5,7 @@ import os
 import re
 import unicodedata
 
-PANEL_VERSION = u'1.1.0'
+PANEL_VERSION = u'1.1.1'
 PANEL_DATE = u'2027-01-02'
 LIB = os.path.dirname(os.path.abspath(__file__))
 EXT = os.path.dirname(LIB)
@@ -14,8 +14,8 @@ GROUPS = [u'Đặt tên', u'Thống kê', u'Xuất file', u'Dàn trang', u'View'
 
 
 def header(path):
-    with io.open(path, 'r', encoding='utf-8-sig') as f:
-        text = f.read(2000)
+    with io.open(path, 'rb') as f:  # IronPython giải mã theo khúc thì vỡ chữ có dấu
+        text = f.read().decode('utf-8-sig')
 
     def get(key):
         m = re.search(u'^# @' + key + u':[ \t]*(.*)$', text, re.M)
