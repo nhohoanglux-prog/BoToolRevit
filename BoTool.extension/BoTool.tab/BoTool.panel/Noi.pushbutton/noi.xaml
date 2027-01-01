@@ -1,0 +1,87 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Nói với Revit" Width="430" Height="720" Background="White"
+        FontFamily="Segoe UI" WindowStartupLocation="CenterScreen" ShowInTaskbar="False">
+  <Window.Resources>
+    <Style x:Key="btn" TargetType="Button">
+      <Setter Property="Background" Value="White"/>
+      <Setter Property="Foreground" Value="#111111"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Padding" Value="16,7"/>
+      <Setter Property="Margin" Value="4,0"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border Background="{TemplateBinding Background}" BorderBrush="#111111" BorderThickness="1" Padding="{TemplateBinding Padding}">
+              <ContentPresenter HorizontalAlignment="Center"/>
+            </Border>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style x:Key="link" TargetType="Button">
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Margin" Value="8,0,0,0"/>
+    </Style>
+  </Window.Resources>
+  <DockPanel Margin="22,18,22,14">
+    <TextBlock x:Name="title" DockPanel.Dock="Top" Text="Bộ Tool" FontSize="22"/>
+    <DockPanel DockPanel.Dock="Bottom" Margin="0,8,0,0">
+      <Button x:Name="newkey" DockPanel.Dock="Right" Style="{StaticResource link}" Content="Đổi khóa" Foreground="#999999" FontSize="11" Click="on_newkey"/>
+      <TextBlock Text="Gemini miễn phí · Google có thể dùng nội dung bạn gửi" Foreground="#999999" FontSize="11"/>
+    </DockPanel>
+    <Border DockPanel.Dock="Bottom" BorderBrush="#BBBBBB" BorderThickness="1" Padding="8,6">
+      <DockPanel>
+        <Button x:Name="view" DockPanel.Dock="Right" Style="{StaticResource link}" Content="Chụp view" Click="on_view"/>
+        <Button x:Name="paste" DockPanel.Dock="Right" Style="{StaticResource link}" Content="Dán ảnh" Click="on_paste"/>
+        <Grid>
+          <TextBox x:Name="box" BorderThickness="0" TextWrapping="Wrap" MaxHeight="70" FontSize="14" PreviewKeyDown="on_key" TextChanged="on_text"/>
+          <TextBlock x:Name="hint" Text="hoặc gõ rồi Enter" Foreground="#999999" Margin="3,0" IsHitTestVisible="False"/>
+        </Grid>
+      </DockPanel>
+    </Border>
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+      <StackPanel VerticalAlignment="Center">
+        <StackPanel x:Name="keypane" Visibility="Collapsed">
+          <TextBlock Text="Dán khóa Gemini một lần" FontSize="20" TextAlignment="Center"/>
+          <TextBlock TextWrapping="Wrap" Foreground="#555555" Margin="0,8" TextAlignment="Center" Text="Bấm Lấy khóa, đăng nhập Google, tạo khóa miễn phí rồi dán vào đây. Khóa được mã hóa, chỉ nằm trên máy này. Đừng gửi khóa cho ai."/>
+          <PasswordBox x:Name="key" Padding="8,6" Margin="0,8"/>
+          <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+            <Button Style="{StaticResource btn}" Content="Lưu khóa" Background="#111111" Foreground="White" Click="on_savekey"/>
+            <Button Style="{StaticResource btn}" Content="Lấy khóa" Click="on_getkey"/>
+          </StackPanel>
+        </StackPanel>
+        <StackPanel x:Name="main">
+          <Grid Width="200" Height="200" HorizontalAlignment="Center">
+            <Ellipse x:Name="halo2" Width="180" Height="180" Fill="#F6F6F6"/>
+            <Ellipse x:Name="halo1" Width="156" Height="156" Fill="#EEEEEE"/>
+            <Button x:Name="mic" Width="130" Height="130" Cursor="Hand" Click="on_mic">
+              <Button.Template>
+                <ControlTemplate TargetType="Button">
+                  <Grid>
+                    <Ellipse Fill="#111111"/>
+                    <TextBlock x:Name="t" Text="{TemplateBinding Content}" Foreground="White" FontSize="24" FontFamily="Georgia" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                  </Grid>
+                </ControlTemplate>
+              </Button.Template>
+              Nói
+            </Button>
+          </Grid>
+          <TextBlock x:Name="said" FontSize="20" TextWrapping="Wrap" TextAlignment="Center" Margin="0,20,0,0"/>
+          <TextBlock x:Name="answer" TextWrapping="Wrap" TextAlignment="Center" Margin="0,10,0,0" Text="Bấm Nói, nói việc cần làm, bấm lần nữa để gửi."/>
+          <TextBlock x:Name="note" TextWrapping="Wrap" TextAlignment="Center" Margin="0,8,0,0" Foreground="#A15C00"/>
+          <StackPanel x:Name="actions" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,14,0,0" Visibility="Collapsed">
+            <Button Style="{StaticResource btn}" Content="Chạy" Background="#111111" Foreground="White" Click="on_run"/>
+            <Button Style="{StaticResource btn}" Content="Lưu thành nút" Click="on_save"/>
+            <Button Style="{StaticResource btn}" Content="Bỏ" Click="on_drop"/>
+          </StackPanel>
+          <Expander x:Name="codepane" Header="xem mã" Margin="0,12,0,0" Foreground="#999999" Visibility="Collapsed">
+            <TextBox x:Name="code" IsReadOnly="True" FontFamily="Consolas" FontSize="11" Background="#F6F6F6" BorderThickness="0" Padding="8" MaxHeight="180" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto"/>
+          </Expander>
+        </StackPanel>
+      </StackPanel>
+    </ScrollViewer>
+  </DockPanel>
+</Window>
