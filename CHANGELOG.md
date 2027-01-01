@@ -1,6 +1,7 @@
 # Bộ Tool Revit
 
 ## 2027-01-02
+- v1.2.0: nút "Nói" (bản nháp 4): nói, gõ, dán ảnh, chụp view; Gemini bằng khóa riêng; xem rồi bấm Chạy, lỗi tự nhờ sửa, lưu thành lệnh. CHƯA chạy trên Revit thật.
 - v1.1.4: cầu nối Claude thiếu đường nhận lệnh ngắn (/viec).
 - v1.1.3: thêm logo cho nút Bộ Tool trên thanh Revit.
 - v1.1.2: sửa lỗi xong là dùng được ngay, không phải mở lại Revit; bảng lỗi thì có nút tải bản sửa.
