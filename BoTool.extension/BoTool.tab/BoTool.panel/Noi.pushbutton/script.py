@@ -27,11 +27,13 @@ from System.Security.Cryptography import DataProtectionScope, ProtectedData
 
 import bang
 import botool_mcp
+import capnhat
 import chat_core
 
 reload(bang)  # noqa: F821  sửa file xong là có hiệu lực ngay
 reload(botool_mcp)  # noqa: F821
 reload(chat_core)  # noqa: F821
+reload(capnhat)  # noqa: F821
 
 APPDATA = Environment.GetEnvironmentVariable('APPDATA') or u''
 KEY_DIR = Path.Combine(APPDATA, 'BoTool', 'khoa')  # chỗ khóa chung của các bộ tool, mã hóa theo tài khoản Windows
@@ -114,6 +116,20 @@ class Noi(forms.WPFWindow):
 
     def picked(self):
         return chat_core.PROVIDERS[self.provider.SelectedIndex]
+
+    def on_update(self, sender, args):
+        try:
+            new = capnhat.check()
+            if new is None:
+                forms.alert(u'Đang là bản mới nhất (v%s).' % bang.PANEL_VERSION)
+            elif forms.alert(u'Có bản v%s:\n%s\n\nCập nhật?' % (new[1]['version'], new[1]['notes']), yes=True, no=True):
+                capnhat.apply(*new)
+                self.Close()
+                forms.alert(u'Đã cập nhật. Revit sẽ nạp lại pyRevit.')
+                from pyrevit.loader import sessionmgr
+                sessionmgr.reload_pyrevit()
+        except Exception as err:
+            forms.alert(u'Không cập nhật được: %s' % err)
 
     def on_getkey(self, sender, args):
         Process.Start(self.picked()['lay'])
