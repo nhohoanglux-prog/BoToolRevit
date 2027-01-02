@@ -29,8 +29,8 @@
   <DockPanel Margin="22,18,22,14">
     <TextBlock x:Name="title" DockPanel.Dock="Top" Text="Bộ Tool" FontSize="22"/>
     <DockPanel DockPanel.Dock="Bottom" Margin="0,8,0,0">
-      <Button x:Name="newkey" DockPanel.Dock="Right" Style="{StaticResource link}" Content="Đổi khóa" Foreground="#999999" FontSize="11" Click="on_newkey"/>
-      <TextBlock Text="Gemini miễn phí · Google có thể dùng nội dung bạn gửi" Foreground="#999999" FontSize="11"/>
+      <Button x:Name="newkey" DockPanel.Dock="Right" Style="{StaticResource link}" Content="Khóa" Foreground="#999999" FontSize="11" Click="on_newkey"/>
+      <TextBlock Text="AI miễn phí · hãng AI có thể dùng nội dung bạn gửi" Foreground="#999999" FontSize="11"/>
     </DockPanel>
     <Border DockPanel.Dock="Bottom" BorderBrush="#BBBBBB" BorderThickness="1" Padding="8,6">
       <DockPanel>
@@ -45,12 +45,15 @@
     <ScrollViewer VerticalScrollBarVisibility="Auto">
       <StackPanel VerticalAlignment="Center">
         <StackPanel x:Name="keypane" Visibility="Collapsed">
-          <TextBlock Text="Dán khóa Gemini một lần" FontSize="20" TextAlignment="Center"/>
-          <TextBlock TextWrapping="Wrap" Foreground="#555555" Margin="0,8" TextAlignment="Center" Text="Bấm Lấy khóa, đăng nhập Google, tạo khóa miễn phí rồi dán vào đây. Khóa được mã hóa, chỉ nằm trên máy này. Đừng gửi khóa cho ai."/>
+          <TextBlock Text="Khóa AI, dán một lần" FontSize="20" TextAlignment="Center"/>
+          <TextBlock TextWrapping="Wrap" Foreground="#555555" Margin="0,8" TextAlignment="Center" Text="Chọn hãng, bấm Lấy khóa, tạo khóa rồi dán vào đây. Khóa được mã hóa, chỉ nằm trên máy này. Đừng gửi khóa cho ai."/>
+          <TextBlock x:Name="keylist" TextAlignment="Center" Margin="0,4"/>
+          <ComboBox x:Name="provider" Padding="8,5" Margin="0,6,0,0"/>
           <PasswordBox x:Name="key" Padding="8,6" Margin="0,8"/>
           <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
             <Button Style="{StaticResource btn}" Content="Lưu khóa" Background="#111111" Foreground="White" Click="on_savekey"/>
             <Button Style="{StaticResource btn}" Content="Lấy khóa" Click="on_getkey"/>
+            <Button Style="{StaticResource btn}" Content="Xong" Click="on_newkey"/>
           </StackPanel>
         </StackPanel>
         <StackPanel x:Name="main">

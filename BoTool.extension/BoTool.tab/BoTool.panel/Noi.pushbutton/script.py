@@ -3,6 +3,7 @@
 __title__ = u'Nói'
 
 import ctypes
+import json
 import os
 
 import clr
@@ -32,21 +33,44 @@ reload(bang)  # noqa: F821  sửa file xong là có hiệu lực ngay
 reload(botool_mcp)  # noqa: F821
 reload(chat_core)  # noqa: F821
 
-KEY_FILE = botool_mcp.path('gemini-khoa.bin')
+APPDATA = Environment.GetEnvironmentVariable('APPDATA') or u''
+KEY_DIR = Path.Combine(APPDATA, 'BoTool', 'khoa')  # chỗ khóa chung của các bộ tool, mã hóa theo tài khoản Windows
+CAD_KEY = Path.Combine(APPDATA, 'BoToolCAD', 'gemini-khoa.txt')  # khóa đã dán ở tab Chat của AutoCAD
 
 
-def load_key():
-    if not File.Exists(KEY_FILE):
-        return None
-    raw = ProtectedData.Unprotect(File.ReadAllBytes(KEY_FILE), None, DataProtectionScope.CurrentUser)
-    return Encoding.UTF8.GetString(raw)
+def unlock(data, encoding):
+    return encoding.GetString(ProtectedData.Unprotect(data, None, DataProtectionScope.CurrentUser))
 
 
-def store_key(key):
-    folder = Path.GetDirectoryName(KEY_FILE)
-    if not os.path.isdir(folder):
-        os.makedirs(folder)
-    File.WriteAllBytes(KEY_FILE, ProtectedData.Protect(Encoding.UTF8.GetBytes(key), None, DataProtectionScope.CurrentUser))
+def load_key(pid):
+    """(khóa, nguồn) hoặc (None, None)."""
+    places = [(Path.Combine(KEY_DIR, pid + '.txt'), u'đã lưu')]
+    if pid == 'gemini':
+        places.append((CAD_KEY, u'lấy từ AutoCAD'))
+    for path, source in places:
+        if File.Exists(path):
+            try:  # cùng định dạng ConvertFrom-SecureString của PowerShell: hex, UTF-16
+                text = File.ReadAllText(path).strip()
+                raw = Array[Byte]([int(text[i:i + 2], 16) for i in range(0, len(text), 2)])
+                return unlock(raw, Encoding.Unicode), source
+            except Exception:
+                pass
+    old = botool_mcp.path('gemini-khoa.bin')  # bản 1.2.x
+    if pid == 'gemini' and File.Exists(old):
+        return unlock(File.ReadAllBytes(old), Encoding.UTF8), u'đã lưu'
+    return None, None
+
+
+def keys():
+    found = [(p['id'], load_key(p['id'])[0]) for p in chat_core.PROVIDERS]
+    return dict((pid, key) for pid, key in found if key)
+
+
+def store_key(pid, key):
+    if not os.path.isdir(KEY_DIR):
+        os.makedirs(KEY_DIR)
+    data = ProtectedData.Protect(Encoding.Unicode.GetBytes(key), None, DataProtectionScope.CurrentUser)
+    File.WriteAllText(Path.Combine(KEY_DIR, pid + '.txt'), ''.join('%02x' % b for b in data))
 
 
 def mci(command):
@@ -76,23 +100,33 @@ class Noi(forms.WPFWindow):
         self.before = u''
         self.fixes = 0
         self.Closed += self.on_closed
-        self.show_key(load_key() is None)
+        for p in chat_core.PROVIDERS:
+            self.provider.Items.Add(p['ten'])
+        self.provider.SelectedIndex = 0
+        self.show_key(not keys())
 
     def show_key(self, need):
         self.keypane.Visibility = Visibility.Visible if need else Visibility.Collapsed
         self.main.Visibility = Visibility.Collapsed if need else Visibility.Visible
+        if need:
+            rows = [(p['ten'], load_key(p['id'])[1]) for p in chat_core.PROVIDERS]
+            self.keylist.Text = u'\n'.join(u'%s: %s' % (name, source or u'chưa có') for name, source in rows)
+
+    def picked(self):
+        return chat_core.PROVIDERS[self.provider.SelectedIndex]
 
     def on_getkey(self, sender, args):
-        Process.Start('https://aistudio.google.com/apikey')
+        Process.Start(self.picked()['lay'])
 
     def on_savekey(self, sender, args):
         if self.key.Password.strip():
-            store_key(self.key.Password.strip())
+            store_key(self.picked()['id'], self.key.Password.strip())
             self.key.Clear()
-            self.show_key(False)
+            self.show_key(True)
 
     def on_newkey(self, sender, args):
-        self.show_key(True)  # khóa cũ giữ đến khi lưu khóa mới
+        opening = self.keypane.Visibility != Visibility.Visible
+        self.show_key(opening or not keys())
 
     def breathe(self, on):
         for ring, size in ((self.halo1, 1.08), (self.halo2, 1.12)):
@@ -183,50 +217,75 @@ class Noi(forms.WPFWindow):
             self.note.Text = u'Không chụp được view này: %s' % err
 
     def send(self, text, wav):
-        key = load_key()
-        if not key:
+        self.keys = keys()
+        self.steps = chat_core.chain(self.keys)
+        if not self.steps:
             self.show_key(True)
             return
         self.said.Text = u'“%s”' % text if text else u''
-        self.payload = Encoding.UTF8.GetBytes(chat_core.body(text, wav, self.image, self.before))
+        self.text, self.wav, self.img = text, wav, self.image
         self.sent = text or (u'(giọng nói)' if wav else u'(ảnh)')
         self.image = None
         self.box.Clear()
-        self.model = 0
         self.drop()
         self.answer.Text = u'Đang nghĩ...'
-        self.call(key)
+        self.call()
 
-    def call(self, key):
+    def call(self):
+        p, model = self.steps[0]
+        key = self.keys[p['id']]
         ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12
         self.client = WebClient()
-        self.client.Headers['Content-Type'] = 'application/json; charset=utf-8'
-        self.client.Headers['x-goog-api-key'] = key
+        self.client.Headers['User-Agent'] = 'BoToolRevit'
         self.client.UploadDataCompleted += self.on_reply
-        url = 'https://generativelanguage.googleapis.com/v1beta/models/%s:generateContent' % chat_core.MODELS[self.model]
-        self.client.UploadDataAsync(Uri(url), 'POST', self.payload)
+        self.listening = bool(p['kieu'] == 'openai' and self.wav)
+        if self.listening:  # đổi giọng nói ra chữ trước
+            boundary = 'botool' + Path.GetRandomFileName().replace('.', '')
+            head, tail = chat_core.hearing(p, boundary)
+            ms = MemoryStream()
+            for piece in (Encoding.UTF8.GetBytes(head), Convert.FromBase64String(self.wav), Encoding.UTF8.GetBytes(tail)):
+                ms.Write(piece, 0, piece.Length)
+            url, data = p['url'] + 'audio/transcriptions', ms.ToArray()
+            self.client.Headers['Content-Type'] = 'multipart/form-data; boundary=' + boundary
+            self.client.Headers['Authorization'] = 'Bearer ' + key
+        else:
+            url, header, prefix, body = chat_core.request(p, model, self.text, self.wav, self.img, self.before)
+            data = Encoding.UTF8.GetBytes(body)
+            self.client.Headers['Content-Type'] = 'application/json; charset=utf-8'
+            self.client.Headers[header] = prefix + key
+        self.client.UploadDataAsync(Uri(url), 'POST', data)
 
     def on_reply(self, sender, e):
         self.client = None
         if e.Cancelled:
             return
+        p = self.steps[0][0]
         try:
             if e.Error:
                 response = getattr(e.Error, 'Response', None)
                 status = int(response.StatusCode) if response else 0
-                if status == 404 and self.model < len(chat_core.MODELS) - 1:
-                    self.model += 1
-                    self.call(load_key())
-                    return
-                if status == 429:
-                    raise IOError(u'Hết hạn mức miễn phí lúc này, đợi một lát rồi gửi lại.')
-                if status in (400, 401, 403):
-                    raise IOError(u'Google từ chối (khóa sai hoặc bị tắt). Bấm Đổi khóa rồi dán lại.')
-                raise IOError(u'Không gọi được Gemini: %s' % e.Error.Message)
-            got = chat_core.reply(Encoding.UTF8.GetString(e.Result))
+                if status in (400, 401, 403):  # khóa hỏng: bỏ cả hãng này
+                    self.steps = [s for s in self.steps if s[0]['id'] != p['id']]
+                    why = u'%s từ chối (khóa sai hoặc bị tắt). Bấm Khóa để dán lại.' % p['ten']
+                else:
+                    self.steps = self.steps[1:]
+                    why = u'Hết lượt miễn phí lúc này, đợi một lát rồi gửi lại.' if status == 429 else u'Không gọi được %s: %s' % (p['ten'], e.Error.Message)
+                if not self.steps or not response:
+                    raise IOError(why)
+                self.note.Text = u'Đang chuyển sang %s (%s)...' % (self.steps[0][0]['ten'], self.steps[0][1])
+                self.call()
+                return
+            raw = Encoding.UTF8.GetString(e.Result)
+            if self.listening:
+                self.text = u' '.join(s for s in (self.text, json.loads(raw)['text'].strip()) if s)
+                self.sent, self.wav = self.text, None
+                self.call()
+                return
+            got = chat_core.reply(raw, p['kieu'])
         except Exception as err:
             self.answer.Text = u'%s' % err
             return
+        self.note.Text = u''
         heard = got['nghe'] or self.sent
         self.said.Text = u'“%s”' % heard
         self.answer.Text = got['traloi']
@@ -242,6 +301,8 @@ class Noi(forms.WPFWindow):
             return
         self.actions.Visibility = Visibility.Visible
         self.note.Text = u'Chú ý: có lệnh xóa đối tượng (Ctrl+Z để lùi).' if chat_core.deletes(got['ma']) else u''
+        if self.img and p['kieu'] == 'openai':
+            self.note.Text += u' Trả lời này từ %s, không xem được ảnh.' % p['ten']
 
     def drop(self):
         self.last = None
