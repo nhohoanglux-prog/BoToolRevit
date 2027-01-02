@@ -4,7 +4,7 @@
 2. Bấm đúp CaiDat.bat. Windows hỏi thì bấm "More info" rồi "Run anyway".
 3. Máy chưa có pyRevit thì file tự tải bản chính thức, bạn bấm Next trong cửa sổ cài.
 4. Mở Revit, được hỏi thì chọn "Always Load". Tab BoTool > nút "Bộ Tool".
-Nút "Nói": dán khóa Gemini của bạn một lần (aistudio.google.com/apikey), rồi bấm Nói, nói việc cần làm, bấm Gửi. Thử trên file nháp trước. Đừng đưa khóa cho ai.
+Nút "Nói": bấm "Khóa", dán khóa Gemini hoặc Groq của bạn một lần (đã dán ở AutoCAD thì tự dùng), rồi bấm Nói, nói việc cần làm, bấm Gửi. Thử trên file nháp trước. Đừng đưa khóa cho ai.
 Lần sau có bản mới thì bấm "Cập nhật" ở góc bảng.
 
 CÀI TAY (nếu file trên báo lỗi)
