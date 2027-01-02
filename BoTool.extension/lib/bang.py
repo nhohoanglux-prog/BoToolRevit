@@ -5,7 +5,7 @@ import os
 import re
 import unicodedata
 
-PANEL_VERSION = u'1.3.0'
+PANEL_VERSION = u'1.3.1'
 PANEL_DATE = u'2027-01-02'
 LIB = os.path.dirname(os.path.abspath(__file__))
 EXT = os.path.dirname(LIB)
